@@ -1,0 +1,216 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply text-gray-900 dark:text-zinc-100 font-sans antialiased bg-transparent min-h-screen relative;
+    scrollbar-gutter: stable;
+  }
+}
+
+/* Ambient Background Setting */
+:root {
+  background-color: #F8FAFC;
+  background-image: radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
+  background-attachment: fixed;
+}
+
+.dark {
+  background-color: #09090b;
+  background-image: radial-gradient(circle at 100% 100%, rgba(139, 92, 246, 0.08) 0%, transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Custom Advanced Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: rgba(156, 163, 175, 0.5); 
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(107, 114, 128, 0.8); 
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    background-color: rgba(75, 85, 99, 0.5); 
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(107, 114, 128, 0.8);
+}
+
+
+/* React Big Calendar Overrides */
+@layer components {
+  .rbc-theme-container .rbc-calendar {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  .rbc-theme-container .rbc-header {
+    padding: 10px 0;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    @apply text-gray-500 border-b border-gray-100;
+  }
+
+  .rbc-theme-container .rbc-toolbar button {
+    @apply rounded-lg border-gray-200 text-gray-700;
+  }
+
+  .rbc-theme-container .rbc-toolbar button:hover,
+  .rbc-theme-container .rbc-toolbar button:active {
+    @apply bg-gray-100 border-gray-300 text-gray-900 shadow-none;
+  }
+
+  .rbc-theme-container .rbc-toolbar .rbc-view-container button.rbc-active,
+  .rbc-theme-container .rbc-toolbar .rbc-btn-group:last-child button.rbc-active {
+    @apply bg-gray-100 border-gray-300 text-gray-900;
+  }
+
+  .rbc-theme-container .rbc-toolbar button:focus {
+    @apply outline-none bg-transparent;
+  }
+  .rbc-theme-container .rbc-toolbar button:focus:hover {
+    @apply bg-gray-100;
+  }
+
+  .dark .rbc-theme-container .rbc-header {
+    @apply text-gray-400 border-b border-zinc-800;
+  }
+
+  .dark .rbc-theme-container .rbc-month-view,
+  .dark .rbc-theme-container .rbc-time-view,
+  .dark .rbc-theme-container .rbc-agenda-view {
+    @apply border-zinc-800;
+  }
+
+  .dark .rbc-theme-container .rbc-month-row,
+  .dark .rbc-theme-container .rbc-day-bg,
+  .dark .rbc-theme-container .rbc-header,
+  .dark .rbc-theme-container .rbc-time-content,
+  .dark .rbc-theme-container .rbc-time-header,
+  .dark .rbc-theme-container .rbc-time-header-content,
+  .dark .rbc-theme-container .rbc-timeslot-group,
+  .dark .rbc-theme-container .rbc-day-slot .rbc-time-slot {
+    @apply border-zinc-800;
+  }
+
+  .dark .rbc-theme-container .rbc-toolbar button {
+    @apply border-zinc-700 text-zinc-300;
+  }
+
+  .dark .rbc-theme-container .rbc-toolbar button:hover,
+  .dark .rbc-theme-container .rbc-toolbar button:active {
+    @apply bg-zinc-800 border-zinc-600 text-white;
+  }
+
+  .dark .rbc-theme-container .rbc-toolbar .rbc-btn-group:last-child button.rbc-active {
+    @apply bg-zinc-800 border-zinc-600 text-white;
+  }
+
+  .dark .rbc-theme-container .rbc-toolbar button:focus {
+    @apply outline-none bg-transparent;
+  }
+  .dark .rbc-theme-container .rbc-toolbar button:focus:hover {
+    @apply bg-zinc-800;
+  }
+
+  .rbc-theme-container .rbc-today {
+    background-color: rgba(0, 0, 0, 0.05) !important;
+  }
+  .dark .rbc-theme-container .rbc-today {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+  }
+
+  .dark .rbc-theme-container .rbc-off-range-bg {
+    @apply bg-zinc-950;
+  }
+
+  .rbc-theme-container .rbc-event {
+    @apply outline-none bg-transparent border-none p-0 !important;
+    color: inherit !important;
+    overflow: visible !important;
+    min-height: 48px !important; /* Minimum height to fit 3 lines of text comfortably */
+    transition: z-index 0.1s ease;
+  }
+
+  .rbc-theme-container .rbc-event:hover {
+    z-index: 50 !important;
+  }
+  
+  .rbc-theme-container .rbc-event-label {
+    @apply hidden;
+  }
+
+  /* Minimalist border for today indicator in header */
+  .rbc-theme-container .rbc-header.rbc-today {
+    @apply border-b-2 border-slate-800;
+  }
+  .dark .rbc-theme-container .rbc-header.rbc-today {
+    @apply border-b-2 border-zinc-600;
+  }
+
+  /* Custom agenda overrides */
+  .dark .rbc-theme-container .rbc-agenda-table,
+  .dark .rbc-theme-container .rbc-agenda-table th,
+  .dark .rbc-theme-container .rbc-agenda-table td {
+    @apply border-zinc-800;
+  }
+
+  /* Hide all-day section row properly without collapsing the Day Name headers */
+  .rbc-theme-container .rbc-time-view .rbc-allday-cell {
+    @apply hidden opacity-0 pointer-events-none;
+    display: none !important;
+  }
+
+  /* Ensure header row (where Mon, Tue, etc. are) has its height back */
+  .rbc-theme-container .rbc-time-header-content .rbc-row:first-child {
+    @apply h-auto min-h-0;
+    height: auto !important;
+  }
+
+  /* Increase Time Slot Height for better visibility */
+  .rbc-theme-container .rbc-timeslot-group {
+    min-height: 50px;
+  }
+
+  /* Style the +more link in month view */
+  .rbc-theme-container .rbc-show-more {
+    @apply text-brand-600 dark:text-brand-400 font-bold bg-transparent hover:underline text-[10px] mt-1;
+    background: transparent !important;
+  }
+}
+
+/* Native HTML5 Input Icon Styling (Date, Time, etc.) */
+input::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 2px;
+    filter: invert(0.4);
+    transition: all 0.2s ease;
+}
+
+.dark input::-webkit-calendar-picker-indicator {
+    filter: invert(0.8) brightness(1.2);
+}
+
+input::-webkit-calendar-picker-indicator:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.dark input::-webkit-calendar-picker-indicator:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
